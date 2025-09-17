@@ -1,6 +1,11 @@
 from opcua import Client
+import os
+from dotenv import load_dotenv
 
-SERVER_URL = "opc.tcp://localhost:62640/IntegrationObjects/ServerSimulator"
+# Load environment variables
+load_dotenv()
+
+SERVER_URL = os.getenv('OPC_SERVER_URL', 'opc.tcp://localhost:62640/IntegrationObjects/ServerSimulator')
 
 def browse_nodes(node, level=0):
     """
@@ -21,7 +26,7 @@ def browse_nodes(node, level=0):
 client = Client(SERVER_URL)
 try:
     client.connect()
-    print("Connected to server. Browsing nodes...")
+    print(f"Connected to server at {SERVER_URL}. Browsing nodes...")
     
     # Start browsing from the root node
     root = client.get_root_node()

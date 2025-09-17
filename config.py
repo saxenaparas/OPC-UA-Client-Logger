@@ -1,4 +1,12 @@
-SERVER_URL = "opc.tcp://localhost:62640/IntegrationObjects/ServerSimulator"
+import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+SERVER_URL = os.getenv('OPC_SERVER_URL', 'opc.tcp://localhost:62640/IntegrationObjects/ServerSimulator')
+LOG_INTERVAL = int(os.getenv('LOG_INTERVAL', '60'))
+
 TAGS = [
     "ns=2;s=Tag1",
     "ns=2;s=Tag2", 
@@ -11,4 +19,3 @@ TAGS = [
     "ns=2;s=Tag9",
     "ns=2;s=Tag10"
 ]
-LOG_INTERVAL = 60  # seconds

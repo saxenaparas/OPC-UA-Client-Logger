@@ -1,6 +1,6 @@
 # OPC UA Client Data Logger
 
-> **Data Integration - Assignment Implementation**
+> **Data Integration - Assignment 2 Implementation**
 >
 > An OPC UA client that connects to an OPC UA server simulator, reads 10 dummy tags at regular intervals, and logs the data into hourly CSV files.
 
@@ -206,5 +206,7 @@ This implementation was designed to satisfy the assignment checklist:
 ## 🧪 Tests & Sample Output
 
 Sample CSV files are provided in `sample_sheets/` for quick validation. You can open them with Excel, LibreOffice, or any text editor.
+
+---
 
 #### 👨‍💻 Developed by **[Paras Saxena](https://saxenaparas.vercel.app/)**
